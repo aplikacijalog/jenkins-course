@@ -30,6 +30,14 @@ pipeline {
     }
 
     stages {
+        stage('Dynamic') {
+            when {
+                branch 'feature/multi/*'
+            }
+            steps {
+                echo "Dynamic"
+            }
+        }
         stage('Download') {
             steps {
                 echo 'Download'
